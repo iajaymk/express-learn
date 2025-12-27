@@ -20,7 +20,6 @@ let posts = [
 ];
 // Get all posts
 router.get("/", (req, res) => {
-  console.log(req.query);
   const limit = parseInt(req.query.limit);
 
   if (!isNaN(limit) && limit > 0) {

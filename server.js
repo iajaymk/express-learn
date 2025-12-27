@@ -1,8 +1,14 @@
-const express = require("express");
-const path = require("path");
+import express from "express";
+import path from "path";
+import posts from "./routes/posts.js";
+
 const PORT = process.env.PORT || 8000;
 
 const app = express();
+
+// Body parser middleware
+app.use(express.json());
+app.use(express.urlencoded({ extended: false }));
 
 //  setup static folder
 // app.use(express.static(path.join(__dirname, "public")));
@@ -16,32 +22,7 @@ const app = express();
 //   res.sendFile(path.join(__dirname, "public", "about.html"));
 // });
 
-let posts = [
-  {
-    id: 1,
-    title: "First Post",
-    content: "This is the content of the first post.",
-  },
-  {
-    id: 2,
-    title: "Second Post",
-    content: "This is the content of the second post.",
-  },
-  {
-    id: 3,
-    title: "Third Post",
-    content: "This is the content of the third post.",
-  },
-];
-// Get all posts
-app.get("/api/posts", (req, res) => {
-  res.json(posts);
-});
-
-// Get single post
-app.get("/api/posts/:id", (req, res) => {
-  const id = parseInt(req.params.id);
-  res.json(posts.filter((post) => post.id === id));
-});
+// Routes
+app.use("/api/posts", posts);
 
 app.listen(PORT, () => console.log(`Server is running on port ${PORT}`));
